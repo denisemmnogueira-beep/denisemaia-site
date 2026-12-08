@@ -77,7 +77,7 @@ const IG = `https://www.instagram.com/${SITE.instagram}/`;
 const FOTO = fs.existsSync(path.join(__dirname, 'static/denise.jpg')) ? '/denise.jpg' : '';
 
 function layout({ titulo, descricao, caminho, atual, corpo, jsonld, tipo = 'website' }) {
-  const t = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.titulo} | ${SITE.nome}`;
+  const t = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome} | Direito da Saúde e de Família`;
   const url = SITE.url + caminho;
   const nav = [['/', 'Início', 'inicio'], ['/sobre/', 'Sobre', 'sobre'], ['/materias/', 'Conteúdos', 'materias'], ['/como-funciona/', 'Atendimento', 'como'], ['/contato/', 'Contato', 'contato']]
     .map(([h, n, k]) => `<a href="${h}"${k === atual ? ' aria-current="page"' : ''}>${n}</a>`).join('');
@@ -90,7 +90,7 @@ function layout({ titulo, descricao, caminho, atual, corpo, jsonld, tipo = 'webs
 <meta name="description" content="${esc(descricao || SITE.descricao)}">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="${tipo}">
-<meta property="og:title" content="${esc(titulo || SITE.titulo)}">
+<meta property="og:title" content="${esc(titulo || SITE.nome + ' | Direito da Saúde e de Família')}">
 <meta property="og:description" content="${esc(descricao || SITE.descricao)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:site_name" content="${SITE.nome}">
