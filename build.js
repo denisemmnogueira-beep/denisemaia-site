@@ -79,7 +79,7 @@ const FOTO = fs.existsSync(path.join(__dirname, 'static/denise.jpg')) ? '/denise
 function layout({ titulo, descricao, caminho, atual, corpo, jsonld, tipo = 'website' }) {
   const t = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.titulo} | ${SITE.nome}`;
   const url = SITE.url + caminho;
-  const nav = [['/', 'Início', 'inicio'], ['/materias/', 'Conteúdos', 'materias'], ['/como-funciona/', 'Como funciona', 'como'], ['/sobre/', 'Sobre', 'sobre'], ['/contato/', 'Contato', 'contato']]
+  const nav = [['/', 'Início', 'inicio'], ['/sobre/', 'Sobre', 'sobre'], ['/materias/', 'Conteúdos', 'materias'], ['/como-funciona/', 'Como funciona', 'como'], ['/contato/', 'Contato', 'contato']]
     .map(([h, n, k]) => `<a href="${h}"${k === atual ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
