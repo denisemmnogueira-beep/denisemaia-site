@@ -7,7 +7,7 @@ const SITE = {
   url: (process.env.SITE_URL || process.env.URL || 'https://denisemaia.adv.br').replace(/\/$/, ''),
   nome: 'Denise Maia Advocacia',
   titulo: 'Saúde & Família em Pauta',
-  descricao: 'Notícias e decisões sobre planos de saúde, tratamentos, guarda, pensão, divórcio e inventário, explicadas em linguagem simples por Denise Maia, advogada (OAB/CE 39.613).',
+  descricao: 'Notícias e decisões sobre planos de saúde, tratamentos, guarda, pensão e divórcio, explicadas em linguagem simples por Denise Maia, advogada (OAB/CE 39.613).',
   email: 'advocaciadenisemaia@gmail.com',
   oab: 'OAB/CE 39.613',
 };
@@ -115,7 +115,7 @@ function build() {
   escrever('index.html', layout({
     caminho: '/', atual: 'inicio', jsonld: { '@context': 'https://schema.org', ...pessoa },
     corpo: `<section class="hero"><div><span class="tag">Informativo semanal</span><h1>Saúde &amp; Família em Pauta</h1>
-<p>Notícias e decisões recentes sobre planos de saúde, tratamentos, guarda, pensão, divórcio e inventário, explicadas em linguagem simples.</p></div>
+<p>Notícias e decisões recentes sobre planos de saúde, tratamentos, guarda, pensão e divórcio, explicadas em linguagem simples.</p></div>
 <div class="art">${MARCA_ESCURA}</div></section>
 <div class="sec-title"><h2>Matérias recentes</h2><a href="/materias/">Ver todas</a></div>
 ${lista(posts.slice(0, 6))}`,
@@ -146,7 +146,7 @@ ${fonte ? `<p class="fonte">Fonte: ${fonte}</p>` : ''}
     titulo: 'Sobre', descricao: 'Denise Maia, advogada (OAB/CE 39.613), com atuação em Direito da Saúde e Direito de Família.', caminho: '/sobre/', atual: 'sobre', jsonld: { '@context': 'https://schema.org', ...pessoa },
     corpo: `<div class="page"><span class="tag">Sobre</span><h1>Denise Maia</h1>
 <p>Advogada inscrita na Ordem dos Advogados do Brasil, Seção do Ceará, sob o nº 39.613, com atuação em <strong>Direito da Saúde</strong> e <strong>Direito de Família</strong>.</p>
-<p>No Direito da Saúde, atua em questões envolvendo planos de saúde, cobertura de tratamentos, medicamentos e acesso ao SUS. No Direito de Família, em temas como divórcio, guarda, pensão alimentícia, união estável e inventário.</p>
+<p>No Direito da Saúde, atua em questões envolvendo planos de saúde, cobertura de tratamentos, medicamentos e acesso ao SUS. No Direito de Família, em temas como divórcio, guarda, pensão alimentícia e união estável.</p>
 <p>Este espaço reúne matérias semanais sobre notícias e decisões dessas duas áreas, escritas em linguagem simples, para que pacientes e famílias entendam seus direitos.</p></div>`,
   }));
 
