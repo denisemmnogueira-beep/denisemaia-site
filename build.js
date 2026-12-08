@@ -4,30 +4,49 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = {
-  url: (process.env.SITE_URL || process.env.URL || 'https://denisemaia.adv.br').replace(/\/$/, ''),
+  url: (process.env.SITE_URL || 'https://denisemaia.adv.br').replace(/\/$/, ''),
   nome: 'Denise Maia Advocacia',
   titulo: 'Saúde & Família em Pauta',
-  descricao: 'Notícias e decisões sobre planos de saúde, tratamentos, guarda, pensão e divórcio, explicadas em linguagem simples por Denise Maia, advogada (OAB/CE 39.613).',
+  descricao: 'Respostas claras sobre planos de saúde, tratamentos, pensão, guarda e divórcio, por Denise Maia, advogada (OAB/CE 39.613). Atendimento online.',
   email: 'advocaciadenisemaia@gmail.com',
+  instagram: 'adv.denisemaia',
   oab: 'OAB/CE 39.613',
 };
 const DIST = path.join(__dirname, 'dist');
 const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const AREAS = { 'Saúde': { nome: 'Direito da Saúde', slug: 'saude' }, 'Família': { nome: 'Direito de Família', slug: 'familia' } };
+const AREAS = { 'Saúde': 'Direito da Saúde', 'Família': 'Direito de Família' };
+const TEMAS = {
+  'planos-de-saude': { nome: 'Planos de saúde', area: 'Saúde', desc: 'Negativas de cobertura, reajustes, cancelamentos e carências.' },
+  'medicamentos-e-tratamentos': { nome: 'Medicamentos e tratamentos', area: 'Saúde', desc: 'Remédios de alto custo, terapias, cirurgias e acesso pelo SUS.' },
+  'pensao': { nome: 'Pensão alimentícia', area: 'Família', desc: 'Pedido, revisão, cobrança e o que entra no cálculo.' },
+  'guarda-e-convivencia': { nome: 'Guarda e convivência', area: 'Família', desc: 'Guarda compartilhada, convivência e decisões sobre os filhos.' },
+  'divorcio-e-uniao-estavel': { nome: 'Divórcio e união estável', area: 'Família', desc: 'Divórcio, separação, reconhecimento e dissolução de união estável.' },
+};
+const FORMATOS = { guia: 'Guia completo', pergunta: 'Pergunta prática', diferenca: 'Entenda a diferença', noticia: 'Notícia comentada' };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dataBR = iso => { const [a, m, d] = String(iso).slice(0, 10).split('-').map(Number); return a ? `${d} de ${MES[m - 1]} de ${a}` : ''; };
+const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const inline = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\*(.+?)\*/g, '<em>$1</em>')
-  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  .replace(/\[([^\]]+)\]\(((?:https:\/\/|\/)[^)\s]+)\)/g, '<a href="$2">$1</a>');
 
-// Markdown simples: parágrafos, ## títulos, listas com "- ".
-function md(text) {
+// Markdown simples: ## e ### títulos, parágrafos, listas "- " e "1. ", tabelas "| a | b |".
+function md(text, toc) {
   return text.trim().split(/\n\s*\n/).map(b => {
     b = b.trim();
-    if (b.startsWith('## ')) return `<h2>${inline(b.slice(3))}</h2>`;
-    if (/^- /m.test(b) && b.split('\n').every(l => l.startsWith('- '))) return '<ul>' + b.split('\n').map(l => `<li>${inline(l.slice(2))}</li>`).join('') + '</ul>';
+    const linhas = b.split('\n');
+    if (b.startsWith('## ')) { const t = b.slice(3).trim(); const id = slugify(t); if (toc) toc.push([id, t]); return `<h2 id="${id}">${inline(t)}</h2>`; }
+    if (b.startsWith('### ')) return `<h3>${inline(b.slice(4))}</h3>`;
+    if (linhas.every(l => /^- /.test(l))) return '<ul>' + linhas.map(l => `<li>${inline(l.slice(2))}</li>`).join('') + '</ul>';
+    if (linhas.every(l => /^\d+\. /.test(l))) return '<ol>' + linhas.map(l => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>';
+    if (linhas.every(l => l.trim().startsWith('|'))) {
+      const cels = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const corpo = linhas.filter((l, i) => !(i === 1 && /^[\s|:-]+$/.test(l)));
+      const [cab, ...rows] = corpo.map(cels);
+      return `<div class="tabela"><table><thead><tr>${cab.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
     return `<p>${inline(b.replace(/\n/g, ' '))}</p>`;
   }).join('\n');
 }
@@ -40,21 +59,27 @@ function lerPosts() {
     if (!m) throw new Error('Cabeçalho ausente em ' + f);
     const meta = {};
     for (const l of m[1].split('\n')) { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^"(.*)"$/, '$1'); }
-    for (const k of ['titulo', 'area', 'data', 'descricao']) if (!meta[k]) throw new Error(`Campo "${k}" ausente em ${f}`);
-    if (!AREAS[meta.area]) throw new Error(`Área inválida em ${f}: use "Saúde" ou "Família"`);
+    if (!meta.tema && meta.area) meta.tema = meta.area === 'Saúde' ? 'planos-de-saude' : 'divorcio-e-uniao-estavel'; // compatibilidade com o formato antigo
+    for (const k of ['titulo', 'tema', 'data', 'descricao']) if (!meta[k]) throw new Error(`Campo "${k}" ausente em ${f}`);
+    if (!TEMAS[meta.tema]) throw new Error(`Tema inválido em ${f}: use ${Object.keys(TEMAS).join(', ')}`);
+    meta.formato = meta.formato || 'noticia';
+    if (!FORMATOS[meta.formato]) throw new Error(`Formato inválido em ${f}: use ${Object.keys(FORMATOS).join(', ')}`);
     if (meta.rascunho === 'true') return null;
-    const [corpo, pratica] = m[2].split(/^## O que isso significa na prática\s*$/m);
-    return { ...meta, slug: f.replace(/\.md$/, ''), corpo: md(corpo), pratica: pratica ? md(pratica) : '' };
-  }).filter(Boolean).sort((a, b) => b.data.localeCompare(a.data));
+    const toc = [];
+    return { ...meta, area: TEMAS[meta.tema].area, slug: f.replace(/\.md$/, ''), html: md(m[2], toc), toc };
+  }).filter(Boolean).sort((a, b) => (b.atualizado || b.data).localeCompare(a.atualizado || a.data));
 }
 
-const MARCA = fs.readFileSync(path.join(__dirname, 'static/marca-clara.svg'), 'utf8').replace('<svg ', '<svg width="54" height="54" aria-hidden="true" ');
-const MARCA_ESCURA = fs.readFileSync(path.join(__dirname, 'static/marca.svg'), 'utf8').replace('<svg ', '<svg aria-hidden="true" ');
+const svg = (f, attrs) => fs.readFileSync(path.join(__dirname, 'static', f), 'utf8').replace('<svg ', `<svg ${attrs} `);
+const MARCA = svg('marca-clara.svg', 'width="54" height="54" aria-hidden="true"');
+const MARCA_ESCURA = svg('marca.svg', 'aria-hidden="true"');
+const IG = `https://www.instagram.com/${SITE.instagram}/`;
+const FOTO = fs.existsSync(path.join(__dirname, 'static/denise.jpg')) ? '/denise.jpg' : '';
 
 function layout({ titulo, descricao, caminho, atual, corpo, jsonld, tipo = 'website' }) {
   const t = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.titulo} | ${SITE.nome}`;
   const url = SITE.url + caminho;
-  const nav = [['/', 'Início', 'inicio'], ['/materias/', 'Matérias', 'materias'], ['/sobre/', 'Sobre', 'sobre'], ['/contato/', 'Contato', 'contato']]
+  const nav = [['/', 'Início', 'inicio'], ['/materias/', 'Conteúdos', 'materias'], ['/como-funciona/', 'Como funciona', 'como'], ['/sobre/', 'Sobre', 'sobre'], ['/contato/', 'Contato', 'contato']]
     .map(([h, n, k]) => `<a href="${h}"${k === atual ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -88,16 +113,27 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${corpo}
 </main>
 <footer class="site"><div class="wrap">
+<nav class="temas-rodape" aria-label="Temas">${Object.entries(TEMAS).map(([k, v]) => `<a href="/temas/${k}/">${v.nome}</a>`).join('')}</nav>
 <p>Conteúdo de caráter exclusivamente informativo. Não substitui a consulta a uma advogada ou advogado sobre o seu caso.</p>
-<p>Denise Maia · Advogada · ${SITE.oab} · ${SITE.email}</p>
+<p>Denise Maia · Advogada · ${SITE.oab} · <a href="mailto:${SITE.email}">${SITE.email}</a> · <a href="${IG}">@${SITE.instagram}</a></p>
 </div></footer>
+<a class="flutuante" href="/contato/">Contato</a>
 </body>
 </html>
 `;
 }
 
-const card = p => `<a class="card" href="/materias/${p.slug}/"><span class="tag">${AREAS[p.area].nome}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p><span class="date">${dataBR(p.data)}</span></a>`;
-const lista = ps => ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : '<div class="empty">As primeiras matérias estão a caminho. Volte em breve.</div>';
+const card = p => `<a class="card" href="/materias/${p.slug}/"><span class="selo selo-${p.formato}">${FORMATOS[p.formato]}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p><span class="date">${TEMAS[p.tema].nome} · ${dataBR(p.atualizado || p.data)}</span></a>`;
+const lista = ps => ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : '<div class="empty">Os primeiros conteúdos estão a caminho. Volte em breve.</div>';
+const temaCards = () => `<div class="temas">${Object.entries(TEMAS).map(([k, v]) => `<a class="tema" href="/temas/${k}/"><span class="tag">${AREAS[v.area]}</span><strong>${v.nome}</strong><span>${v.desc}</span></a>`).join('')}</div>`;
+const chips = atual => `<nav class="chips" aria-label="Filtrar por tema"><a href="/materias/"${!atual ? ' aria-current="page"' : ''}>Todos</a>${Object.entries(TEMAS).map(([k, v]) => `<a href="/temas/${k}/"${atual === k ? ' aria-current="page"' : ''}>${v.nome}</a>`).join('')}</nav>`;
+
+const autora = () => `<aside class="autora" aria-label="Sobre a autora">
+<div class="foto">${FOTO ? `<img src="${FOTO}" alt="Denise Maia" width="96" height="96">` : MARCA_ESCURA}</div>
+<div><strong>Denise Maia</strong><span class="date">Advogada · ${SITE.oab}</span>
+<p>Atua em Direito da Saúde e Direito de Família, com atendimento online.</p>
+<p class="links"><a href="/como-funciona/">Como funciona o atendimento</a> · <a href="mailto:${SITE.email}">E-mail</a> · <a href="${IG}">Instagram</a></p></div>
+</aside>`;
 
 function escrever(rel, html) {
   const f = path.join(DIST, rel);
@@ -110,61 +146,92 @@ function build() {
   fs.mkdirSync(DIST, { recursive: true });
   for (const f of fs.readdirSync(path.join(__dirname, 'static'))) fs.copyFileSync(path.join(__dirname, 'static', f), path.join(DIST, f));
   const posts = lerPosts();
-  const pessoa = { '@type': 'Attorney', name: 'Denise Maia', url: SITE.url, email: SITE.email, areaServed: 'BR', knowsAbout: ['Direito da Saúde', 'Direito de Família'] };
+  const pessoa = { '@type': 'Attorney', name: 'Denise Maia', url: SITE.url, email: SITE.email, sameAs: [IG], areaServed: 'BR', knowsAbout: ['Direito da Saúde', 'Direito de Família'] };
+  const guias = posts.filter(p => p.formato === 'guia');
 
   escrever('index.html', layout({
     caminho: '/', atual: 'inicio', jsonld: { '@context': 'https://schema.org', ...pessoa },
-    corpo: `<section class="hero"><div><span class="tag">Informativo semanal</span><h1>Saúde &amp; Família em Pauta</h1>
-<p>Notícias e decisões recentes sobre planos de saúde, tratamentos, guarda, pensão e divórcio, explicadas em linguagem simples.</p></div>
+    corpo: `<section class="hero"><div><span class="tag">Direito da Saúde e de Família</span><h1>Respostas claras para quem está passando por isso agora</h1>
+<p>Planos de saúde, tratamentos, pensão, guarda e divórcio explicados em linguagem simples, com o passo a passo e os documentos de cada situação.</p>
+<p><a class="botao" href="/como-funciona/">Como funciona o atendimento online</a></p></div>
 <div class="art">${MARCA_ESCURA}</div></section>
-<div class="sec-title"><h2>Matérias recentes</h2><a href="/materias/">Ver todas</a></div>
-${lista(posts.slice(0, 6))}`,
+<div class="sec-title"><h2>Escolha o tema</h2></div>
+${temaCards()}
+${guias.length ? `<div class="sec-title"><h2>Guias completos</h2></div>${lista(guias.slice(0, 6))}` : ''}
+<div class="sec-title"><h2>Conteúdos recentes</h2><a href="/materias/">Ver todos</a></div>
+${lista(posts.filter(p => p.formato !== 'guia').slice(0, 6))}`,
   }));
 
-  const chips = atual => `<nav class="chips" aria-label="Filtrar por área"><a href="/materias/"${!atual ? ' aria-current="page"' : ''}>Todas</a>${Object.values(AREAS).map(a => `<a href="/materias/${a.slug}/"${atual === a.slug ? ' aria-current="page"' : ''}>${a.nome}</a>`).join('')}</nav>`;
-  escrever('materias/index.html', layout({ titulo: 'Matérias', caminho: '/materias/', atual: 'materias', corpo: `<div class="page" style="max-width:none"><h1>Matérias</h1>${chips('')}${lista(posts)}</div>` }));
-  for (const [k, a] of Object.entries(AREAS)) {
-    escrever(`materias/${a.slug}/index.html`, layout({ titulo: a.nome, descricao: `Matérias sobre ${a.nome} explicadas em linguagem simples.`, caminho: `/materias/${a.slug}/`, atual: 'materias', corpo: `<div class="page" style="max-width:none"><h1>${a.nome}</h1>${chips(a.slug)}${lista(posts.filter(p => p.area === k))}</div>` }));
+  escrever('materias/index.html', layout({ titulo: 'Conteúdos', caminho: '/materias/', atual: 'materias', corpo: `<div class="page larga"><h1>Conteúdos</h1>${chips('')}${lista(posts)}</div>` }));
+  for (const [k, v] of Object.entries(TEMAS)) {
+    const ps = posts.filter(p => p.tema === k);
+    const g = ps.filter(p => p.formato === 'guia');
+    escrever(`temas/${k}/index.html`, layout({ titulo: v.nome, descricao: `${v.nome}: ${v.desc} Explicado em linguagem simples.`, caminho: `/temas/${k}/`, atual: 'materias',
+      corpo: `<div class="page larga"><span class="tag">${AREAS[v.area]}</span><h1>${v.nome}</h1><p class="lead">${v.desc}</p>${chips(k)}${g.length ? `<h2 class="sub">Comece por aqui</h2>${lista(g)}` : ''}${lista(ps.filter(p => p.formato !== 'guia'))}</div>` }));
   }
 
   for (const p of posts) {
     const fonte = p.fonteUrl && /^https:\/\//.test(p.fonteUrl) ? `<a href="${esc(p.fonteUrl)}" rel="noopener">${esc(p.fonteNome || p.fonteUrl)}</a>` : esc(p.fonteNome || '');
+    const relacionados = posts.filter(o => o.tema === p.tema && o.slug !== p.slug).sort((a, b) => (b.formato === 'guia') - (a.formato === 'guia')).slice(0, 3);
+    const indice = p.formato === 'guia' && p.toc.length > 2 ? `<nav class="indice" aria-label="Neste guia"><strong>Neste guia</strong><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : '';
     escrever(`materias/${p.slug}/index.html`, layout({
       titulo: p.titulo, descricao: p.descricao, caminho: `/materias/${p.slug}/`, atual: 'materias', tipo: 'article',
-      jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.titulo, description: p.descricao, datePublished: p.data, inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Denise Maia' }, mainEntityOfPage: `${SITE.url}/materias/${p.slug}/` },
-      corpo: `<article class="post"><a class="back" href="/materias/">← Todas as matérias</a>
-<span class="tag" style="display:block">${AREAS[p.area].nome}</span>
-<h1>${esc(p.titulo)}</h1><span class="date">${dataBR(p.data)} · por Denise Maia</span>
-<div style="margin-top:20px">${p.corpo}</div>
-${p.pratica ? `<div class="pratica"><h2>O que isso significa na prática</h2>${p.pratica}</div>` : ''}
+      jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.titulo, description: p.descricao, datePublished: p.data, dateModified: p.atualizado || p.data, inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Denise Maia', url: `${SITE.url}/sobre/` }, mainEntityOfPage: `${SITE.url}/materias/${p.slug}/` },
+      corpo: `<article class="post formato-${p.formato}"><a class="back" href="/temas/${p.tema}/">← ${TEMAS[p.tema].nome}</a>
+<span class="selo selo-${p.formato}">${FORMATOS[p.formato]}</span>
+<h1>${esc(p.titulo)}</h1><span class="date">Por Denise Maia · ${p.atualizado ? 'atualizado em ' + dataBR(p.atualizado) : dataBR(p.data)}</span>
+<p class="lead">${esc(p.descricao)}</p>
+${indice}
+<div class="corpo">${p.html}</div>
 ${fonte ? `<p class="fonte">Fonte: ${fonte}</p>` : ''}
-<p class="aviso">Este texto é informativo e não substitui a análise do seu caso por uma advogada ou advogado.</p></article>`,
+<p class="aviso">Este texto é informativo e não substitui a análise do seu caso por uma advogada ou advogado.</p>
+${autora()}
+${relacionados.length ? `<h2 class="sub">Leia também</h2>${lista(relacionados)}` : ''}</article>`,
     }));
   }
+
+  escrever('como-funciona/index.html', layout({
+    titulo: 'Como funciona o atendimento', descricao: 'Como funciona o atendimento online de Denise Maia, advogada em Direito da Saúde e de Família.', caminho: '/como-funciona/', atual: 'como',
+    corpo: `<div class="page"><span class="tag">Atendimento online</span><h1>Como funciona o atendimento</h1>
+<p class="lead">Todo o atendimento é feito a distância, por mensagem, e-mail e videochamada, para que você não precise se deslocar.</p>
+<ol class="passos">
+<li><strong>Primeiro contato.</strong> Envie um e-mail para <a href="mailto:${SITE.email}">${SITE.email}</a> ou uma mensagem pelo Instagram <a href="${IG}">@${SITE.instagram}</a>, contando em poucas linhas o que aconteceu.</li>
+<li><strong>Documentos.</strong> Você recebe a orientação sobre quais documentos separar para a análise, como contrato, negativa por escrito, relatório médico ou certidões, conforme o caso.</li>
+<li><strong>Consulta por videochamada.</strong> Conversamos sobre a sua situação, os caminhos possíveis e os próximos passos, com linguagem clara.</li>
+<li><strong>Acompanhamento.</strong> Se você decidir seguir, o contrato é assinado eletronicamente e você acompanha cada etapa a distância.</li>
+</ol>
+<p class="aviso">As informações que você enviar são tratadas com sigilo profissional e de acordo com a Lei Geral de Proteção de Dados.</p></div>`,
+  }));
 
   escrever('sobre/index.html', layout({
     titulo: 'Sobre', descricao: 'Denise Maia, advogada (OAB/CE 39.613), com atuação em Direito da Saúde e Direito de Família.', caminho: '/sobre/', atual: 'sobre', jsonld: { '@context': 'https://schema.org', ...pessoa },
     corpo: `<div class="page"><span class="tag">Sobre</span><h1>Denise Maia</h1>
+${FOTO ? `<img class="retrato" src="${FOTO}" alt="Denise Maia">` : ''}
 <p>Advogada inscrita na Ordem dos Advogados do Brasil, Seção do Ceará, sob o nº 39.613, com atuação em <strong>Direito da Saúde</strong> e <strong>Direito de Família</strong>.</p>
 <p>No Direito da Saúde, atua em questões envolvendo planos de saúde, cobertura de tratamentos, medicamentos e acesso ao SUS. No Direito de Família, em temas como divórcio, guarda, pensão alimentícia e união estável.</p>
-<p>Este espaço reúne matérias semanais sobre notícias e decisões dessas duas áreas, escritas em linguagem simples, para que pacientes e famílias entendam seus direitos.</p></div>`,
+<p>Este espaço reúne guias e respostas sobre essas duas áreas, escritos em linguagem simples, para que pacientes e famílias entendam seus direitos.</p>
+<p><a class="botao" href="/como-funciona/">Como funciona o atendimento</a></p></div>`,
   }));
 
   escrever('contato/index.html', layout({
-    titulo: 'Contato', descricao: 'Contato de Denise Maia, advogada (OAB/CE 39.613).', caminho: '/contato/', atual: 'contato',
+    titulo: 'Contato', descricao: 'Contato de Denise Maia, advogada (OAB/CE 39.613). Atendimento online.', caminho: '/contato/', atual: 'contato',
     corpo: `<div class="page"><span class="tag">Contato</span><h1>Contato</h1>
-<p>Atendimento online.</p>
-<p>E-mail: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
+<p class="lead">Atendimento online em Direito da Saúde e Direito de Família.</p>
+<div class="contatos">
+<a class="contato" href="mailto:${SITE.email}"><span class="tag">E-mail</span><strong>${SITE.email}</strong></a>
+<a class="contato" href="${IG}"><span class="tag">Instagram</span><strong>@${SITE.instagram}</strong></a>
+</div>
+<p><a href="/como-funciona/">Veja como funciona o atendimento</a></p>
 <p class="aviso">Denise Maia · Advogada · ${SITE.oab}</p></div>`,
   }));
 
   escrever('404.html', layout({ titulo: 'Página não encontrada', caminho: '/404.html', corpo: '<div class="page"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></div>' }));
 
-  const urls = ['/', '/materias/', '/materias/saude/', '/materias/familia/', '/sobre/', '/contato/', ...posts.map(p => `/materias/${p.slug}/`)];
+  const urls = ['/', '/materias/', '/como-funciona/', '/sobre/', '/contato/', ...Object.keys(TEMAS).map(k => `/temas/${k}/`), ...posts.map(p => `/materias/${p.slug}/`)];
   escrever('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
   escrever('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE.titulo}</title><link>${SITE.url}/</link><description>${esc(SITE.descricao)}</description><language>pt-br</language>\n${posts.slice(0, 20).map(p => `<item><title>${esc(p.titulo)}</title><link>${SITE.url}/materias/${p.slug}/</link><guid>${SITE.url}/materias/${p.slug}/</guid><pubDate>${new Date(p.data + 'T12:00:00-03:00').toUTCString()}</pubDate><description>${esc(p.descricao)}</description></item>`).join('\n')}\n</channel></rss>\n`);
-  console.log(`Site gerado em dist/ com ${posts.length} matéria(s).`);
+  console.log(`Site gerado em dist/ com ${posts.length} conteúdo(s).`);
 }
 
 build();
