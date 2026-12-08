@@ -85,6 +85,7 @@ function layout({ titulo, descricao, caminho, atual, corpo, jsonld, tipo = 'webs
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="msvalidate.01" content="902FAFD8AD9370F73B0743029E456F23">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(descricao || SITE.descricao)}">
