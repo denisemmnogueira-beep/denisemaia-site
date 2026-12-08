@@ -11,6 +11,7 @@ const SITE = {
   email: 'advocaciadenisemaia@gmail.com',
   instagram: 'adv.denisemaia',
   oab: 'OAB/CE 39.613',
+  ga: 'G-8HGLZEN1PY',
 };
 const DIST = path.join(__dirname, 'dist');
 const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -117,8 +118,31 @@ ${corpo}
 <nav class="temas-rodape" aria-label="Temas">${Object.entries(TEMAS).map(([k, v]) => `<a href="/temas/${k}/">${v.nome}</a>`).join('')}</nav>
 <p>Conteúdo de caráter exclusivamente informativo. Não substitui a consulta a uma advogada ou advogado sobre o seu caso.</p>
 <p>Denise Maia · Advogada · ${SITE.oab} · <a href="mailto:${SITE.email}">${SITE.email}</a> · <a href="${IG}">@${SITE.instagram}</a></p>
+<p><a href="/privacidade/">Privacidade e cookies</a> · <a href="#" id="rever-cookies">Preferências de cookies</a></p>
 </div></footer>
 <a class="flutuante" href="/contato/">Contato</a>
+<div class="cookies" id="cookies" hidden role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+<p>Usamos cookies de estatística (Google Analytics) para entender como o site é usado. Você escolhe se aceita. <a href="/privacidade/">Saiba mais</a></p>
+<div class="cookies-botoes"><button type="button" class="botao" id="cookies-aceitar">Aceitar</button><button type="button" class="botao-sec" id="cookies-recusar">Recusar</button></div>
+</div>
+<script>
+(function(){
+  var ID='${SITE.ga}', KEY='dm-cookies';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function carregar(){
+    if(window.__ga)return; window.__ga=1;
+    var s=document.createElement('script'); s.async=1; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date()); gtag('config',ID,{anonymize_ip:true});
+  }
+  var b=document.getElementById('cookies'), v=get();
+  if(v==='sim')carregar(); else if(!v)b.hidden=false;
+  document.getElementById('cookies-aceitar').onclick=function(){set('sim');b.hidden=true;carregar()};
+  document.getElementById('cookies-recusar').onclick=function(){set('nao');b.hidden=true};
+  var r=document.getElementById('rever-cookies'); if(r)r.onclick=function(e){e.preventDefault();b.hidden=false};
+})();
+</script>
 </body>
 </html>
 `;
@@ -230,9 +254,22 @@ ${FOTO ? `<img class="retrato" src="${FOTO}" alt="Denise Maia">` : ''}
 <p class="aviso">Denise Maia · Advogada · ${SITE.oab}</p></div>`,
   }));
 
+  escrever('privacidade/index.html', layout({
+    titulo: 'Privacidade e cookies', descricao: 'Como o site de Denise Maia Advocacia trata dados pessoais e usa cookies, conforme a LGPD.', caminho: '/privacidade/',
+    corpo: `<div class="page"><span class="tag">LGPD</span><h1>Privacidade e cookies</h1>
+<p>Este site é mantido por Denise Maia, advogada (${SITE.oab}), e tem caráter exclusivamente informativo.</p>
+<h2>Estatísticas de acesso</h2>
+<p>Com a sua autorização, o site usa o Google Analytics para medir de forma agregada quantas pessoas visitam as páginas, de onde vêm e quais conteúdos são mais lidos. Essas informações servem apenas para melhorar o site. O Google Analytics só é ativado se você clicar em "Aceitar" no aviso de cookies.</p>
+<p>Você pode mudar sua escolha a qualquer momento em "Preferências de cookies", no rodapé de qualquer página, ou apagando os dados do site no seu navegador.</p>
+<h2>Contato</h2>
+<p>O site não tem formulários e não coleta dados pessoais diretamente. Se você escrever por e-mail ou pelo Instagram, as informações enviadas são tratadas com sigilo profissional e de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018), apenas para responder ao seu contato.</p>
+<h2>Seus direitos</h2>
+<p>Você pode pedir informações, correção ou exclusão dos seus dados pelo e-mail <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>`,
+  }));
+
   escrever('404.html', layout({ titulo: 'Página não encontrada', caminho: '/404.html', corpo: '<div class="page"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></div>' }));
 
-  const urls = ['/', '/materias/', '/como-funciona/', '/sobre/', '/contato/', ...Object.keys(TEMAS).map(k => `/temas/${k}/`), ...posts.map(p => `/materias/${p.slug}/`)];
+  const urls = ['/', '/materias/', '/como-funciona/', '/sobre/', '/contato/', '/privacidade/', ...Object.keys(TEMAS).map(k => `/temas/${k}/`), ...posts.map(p => `/materias/${p.slug}/`)];
   escrever('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
   escrever('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE.titulo}</title><link>${SITE.url}/</link><description>${esc(SITE.descricao)}</description><language>pt-br</language>\n${posts.slice(0, 20).map(p => `<item><title>${esc(p.titulo)}</title><link>${SITE.url}/materias/${p.slug}/</link><guid>${SITE.url}/materias/${p.slug}/</guid><pubDate>${new Date(p.data + 'T12:00:00-03:00').toUTCString()}</pubDate><description>${esc(p.descricao)}</description></item>`).join('\n')}\n</channel></rss>\n`);

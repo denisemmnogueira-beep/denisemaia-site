@@ -109,3 +109,10 @@ h2.sub{font-size:30px;margin:32px 0 16px}
 .passos-h span{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.hero.compacto{grid-template-columns:1fr}.hero.compacto .art{display:none}.recentes,.areas{grid-template-columns:1fr}.passos-h{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .recentes .destaque .selo{background:#fff}
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(46,27,38,.12);padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cookies[hidden]{display:none}
+.cookies p{margin:0;flex:1 1 320px;font-size:14px;line-height:1.55;color:var(--soft)}
+.cookies-botoes{display:flex;gap:10px}
+.cookies .botao{padding:8px 18px;font-size:14px;border:0;cursor:pointer}
+.botao-sec{background:transparent;border:1px solid var(--line);color:var(--plum);border-radius:999px;padding:8px 18px;font:600 14px Raleway,system-ui,sans-serif;cursor:pointer}
+.botao-sec:hover{border-color:var(--rose)}
