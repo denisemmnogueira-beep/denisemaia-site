@@ -3,8 +3,8 @@ titulo: Plano de saúde negou cobertura: o que fazer, passo a passo
 tema: planos-de-saude
 formato: guia
 data: 2026-12-08
-descricao: Peça a negativa por escrito, junte o relatório médico e peça a reanálise. Veja os prazos da ANS, quando a recusa pode ser questionada e quais documentos guardar.
-fonteNome: ANS (RN 623/2024), via Agência Gov, e STF (ADI 7265), via Migalhas
+descricao: Peça a negativa por escrito, junte o relatório médico e peça a reanálise. Veja os prazos da ANS para a resposta do plano e quais documentos guardar.
+fonteNome: ANS (RN 623/2024), via Agência Gov
 fonteUrl: https://agenciagov.ebc.com.br/noticias/202507/ans-tem-novas-regras-para-o-relacionamento-entre-operadoras-e-beneficiarios
 ---
 
@@ -24,27 +24,6 @@ A norma também fixou prazos para a operadora dar uma resposta definitiva ao seu
 | Pedidos que não são de cobertura (reajuste, cancelamento, portabilidade) | Até 7 dias úteis |
 
 Respostas genéricas, como "em análise", não contam como resposta.
-
-## Quando a negativa pode ser questionada
-
-Nem toda negativa é indevida, mas muitas podem ser revistas. As situações mais comuns são:
-
-- O procedimento está no **rol da ANS** (a lista de coberturas obrigatórias) e mesmo assim foi negado.
-- O plano alega **carência** em um caso de urgência ou emergência.
-- A negativa não explica o motivo ou não indica a cláusula do contrato.
-- O tratamento **não está no rol**, mas cumpre os critérios que o Supremo Tribunal Federal fixou para esses casos (veja abaixo).
-
-## E se o tratamento não estiver no rol da ANS?
-
-Em setembro de 2025, ao julgar a ADI 7265, o STF definiu que o plano pode ser obrigado a cobrir tratamento fora do rol quando estiverem presentes, **ao mesmo tempo**, cinco requisitos:
-
-1. prescrição por médico ou dentista habilitado;
-2. a ANS não ter recusado expressamente aquele tratamento, nem estar analisando a sua inclusão no rol;
-3. não existir alternativa adequada já prevista no rol;
-4. eficácia e segurança comprovadas por evidências científicas de alto nível;
-5. registro na Anvisa.
-
-O STF também indicou que, antes de levar o caso à Justiça, é preciso ter feito o pedido ao plano e ter recebido a recusa (ou nenhuma resposta). Por isso, guardar a negativa por escrito é tão importante.
 
 ## Passo a passo depois da negativa
 
@@ -72,10 +51,6 @@ Não. Pela norma da ANS em vigor, toda negativa de cobertura precisa ser informa
 ### Quanto tempo o plano tem para responder ao meu pedido?
 
 Depende do tipo de pedido: imediatamente em urgência e emergência, até 10 dias úteis para alta complexidade ou internação eletiva e até 5 dias úteis para os demais procedimentos.
-
-### Se o tratamento não está no rol, não tenho direito?
-
-Não necessariamente. O STF admite a cobertura fora do rol quando os cinco requisitos explicados acima estão presentes ao mesmo tempo. Cada caso precisa ser analisado com os documentos médicos.
 
 ### Posso fazer o tratamento por conta própria e pedir reembolso depois?
 
