@@ -6,7 +6,7 @@ const path = require('path');
 const SITE = {
   url: (process.env.SITE_URL || 'https://denisemaia.adv.br').replace(/\/$/, ''),
   nome: 'Denise Maia Advocacia',
-  titulo: 'Saúde & Família em Pauta',
+  titulo: 'Denise Maia Advocacia',
   descricao: 'Respostas claras sobre planos de saúde, tratamentos, pensão, guarda e divórcio, por Denise Maia, advogada (OAB/CE 39.613). Atendimento online.',
   email: 'advocaciadenisemaia@gmail.com',
   instagram: 'adv.denisemaia',

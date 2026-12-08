@@ -1,4 +1,4 @@
-# Site Denise Maia Advocacia — "Saúde & Família em Pauta"
+# Site Denise Maia Advocacia
 
 Site estático gerado por `node build.js` (sem dependências) a partir das matérias em `content/posts/`. O resultado vai para `dist/`, publicado pelo GitHub Pages (`.github/workflows/publicar.yml`), no domínio denisemaia.adv.br (arquivo `static/CNAME`).
 
