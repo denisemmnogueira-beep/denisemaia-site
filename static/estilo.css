@@ -86,7 +86,7 @@ h2.sub{font-size:30px;margin:32px 0 16px}
 .post .back{display:flex;width:max-content;margin-bottom:6px}
 .hero.compacto{grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);padding:44px 0 24px;gap:32px}
 .hero.compacto h1{font-size:clamp(32px,4.4vw,46px)}
-.hero.compacto p{font-size:15px}
+.hero.compacto h1+p{font-size:15px}
 .hero.compacto .art{max-width:240px;justify-self:end;width:100%;padding:10%}
 .hero.compacto .art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
 .recentes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
