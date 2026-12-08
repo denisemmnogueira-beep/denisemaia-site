@@ -149,17 +149,21 @@ function build() {
   const pessoa = { '@type': 'Attorney', name: 'Denise Maia', url: SITE.url, email: SITE.email, sameAs: [IG], areaServed: 'BR', knowsAbout: ['Direito da Saúde', 'Direito de Família'] };
   const guias = posts.filter(p => p.formato === 'guia');
 
+  const recentes = posts.slice(0, 5);
+  const destaque = recentes[0];
+  const areasBloco = Object.entries(AREAS).map(([k, nome]) => `<div class="area"><h3>${nome}</h3><ul>${Object.entries(TEMAS).filter(([, v]) => v.area === k).map(([s, v]) => `<li><a href="/temas/${s}/">${v.nome}</a><span>${v.desc}</span></li>`).join('')}</ul></div>`).join('');
   escrever('index.html', layout({
     caminho: '/', atual: 'inicio', jsonld: { '@context': 'https://schema.org', ...pessoa },
-    corpo: `<section class="hero"><div><span class="tag">Direito da Saúde e de Família</span><h1>Respostas claras para quem está passando por isso agora</h1>
-<p>Planos de saúde, tratamentos, pensão, guarda e divórcio explicados em linguagem simples, com o passo a passo e os documentos de cada situação.</p>
-<p><a class="botao" href="/como-funciona/">Como funciona o atendimento online</a></p></div>
-<div class="art">${MARCA_ESCURA}</div></section>
-<div class="sec-title"><h2>Escolha o tema</h2></div>
-${temaCards()}
-${guias.length ? `<div class="sec-title"><h2>Guias completos</h2></div>${lista(guias.slice(0, 6))}` : ''}
-<div class="sec-title"><h2>Conteúdos recentes</h2><a href="/materias/">Ver todos</a></div>
-${lista(posts.filter(p => p.formato !== 'guia').slice(0, 6))}`,
+    corpo: `<section class="hero compacto"><div><span class="tag">Denise Maia · Advogada · ${SITE.oab}</span><h1>Seus direitos na saúde e na família, explicados com clareza</h1>
+<p>Direito da Saúde e Direito de Família · Atendimento online</p>
+<p><a class="botao" href="/como-funciona/">Como funciona o atendimento</a></p></div>
+<div class="art">${FOTO ? `<img src="${FOTO}" alt="Denise Maia">` : MARCA_ESCURA}</div></section>
+<div class="sec-title"><h2>Conteúdos recentes</h2>${posts.length ? '<a href="/materias/">Ver todos</a>' : ''}</div>
+${destaque ? `<div class="recentes"><a class="card destaque" href="/materias/${destaque.slug}/"><span class="selo selo-${destaque.formato}">${FORMATOS[destaque.formato]}</span><h3>${esc(destaque.titulo)}</h3><p>${esc(destaque.descricao)}</p><span class="date">${TEMAS[destaque.tema].nome} · ${dataBR(destaque.atualizado || destaque.data)}</span></a>${recentes.length > 1 ? `<div class="lado">${recentes.slice(1).map(card).join('')}</div>` : ''}</div>` : lista([])}
+<div class="sec-title"><h2>Áreas de atuação</h2></div>
+<div class="areas">${areasBloco}</div>
+<section class="faixa"><div class="sec-title"><h2>Como funciona o atendimento</h2><a href="/como-funciona/">Saiba mais</a></div>
+<ol class="passos-h"><li><strong>Primeiro contato</strong><span>Por e-mail ou Instagram, contando o que aconteceu.</span></li><li><strong>Documentos</strong><span>Você recebe a orientação sobre o que separar.</span></li><li><strong>Videochamada</strong><span>Conversa sobre a situação e os caminhos possíveis.</span></li><li><strong>Acompanhamento</strong><span>Tudo a distância, com contrato eletrônico.</span></li></ol></section>`,
   }));
 
   escrever('materias/index.html', layout({ titulo: 'Conteúdos', caminho: '/materias/', atual: 'materias', corpo: `<div class="page larga"><h1>Conteúdos</h1>${chips('')}${lista(posts)}</div>` }));

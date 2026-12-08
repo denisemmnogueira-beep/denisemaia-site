@@ -82,3 +82,27 @@ h2.sub{font-size:30px;margin:32px 0 16px}
 .flutuante{position:fixed;right:16px;bottom:16px;background:var(--plum);color:#FAF6F2;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(74,44,61,.25);min-height:44px;display:flex;align-items:center}
 @media(max-width:560px){.autora{flex-direction:column}.retrato{float:none;margin:0 0 16px;width:100%}}
 .post .back{display:flex;width:max-content;margin-bottom:6px}
+.hero.compacto{grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);padding:44px 0 24px;gap:32px}
+.hero.compacto h1{font-size:clamp(32px,4.4vw,46px)}
+.hero.compacto .art{max-width:240px;justify-self:end;width:100%;padding:10%}
+.hero.compacto .art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.recentes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.recentes .destaque{background:var(--blush);border-color:transparent;padding:32px;justify-content:center}
+.recentes .destaque h3{font-size:clamp(28px,3vw,38px);font-style:italic}
+.recentes .lado{display:grid;gap:16px}
+.recentes .lado .card h3{font-size:22px}
+.recentes .lado .card p{display:none}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.area h3{font-size:30px;margin-bottom:10px}
+.area ul{list-style:none;margin:0;padding:0}
+.area li{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.area li a{font-weight:600;text-decoration:none}
+.area li span{font-size:15px;color:var(--soft)}
+.faixa{margin-top:28px}
+.passos-h{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0}
+.passos-h li{counter-increment:p;border-top:2px solid var(--rose);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.passos-h li::before{content:counter(p);font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--plum);line-height:1}
+.passos-h span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.hero.compacto{grid-template-columns:1fr}.hero.compacto .art{display:none}.recentes,.areas{grid-template-columns:1fr}.passos-h{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recentes .destaque .selo{background:#fff}
