@@ -154,8 +154,8 @@ function build() {
   const areasBloco = Object.entries(AREAS).map(([k, nome]) => `<div class="area"><h3>${nome}</h3><ul>${Object.entries(TEMAS).filter(([, v]) => v.area === k).map(([s, v]) => `<li><a href="/temas/${s}/">${v.nome}</a><span>${v.desc}</span></li>`).join('')}</ul></div>`).join('');
   escrever('index.html', layout({
     caminho: '/', atual: 'inicio', jsonld: { '@context': 'https://schema.org', ...pessoa },
-    corpo: `<section class="hero compacto"><div><span class="tag">Denise Maia · Advogada · ${SITE.oab}</span><h1>Seus direitos na saúde e na família, explicados com clareza</h1>
-<p>Direito da Saúde e Direito de Família · Atendimento online</p>
+    corpo: `<section class="hero compacto"><div><span class="tag">Direito da Saúde · Direito de Família · Atendimento online</span><h1>Saúde e família, com informação e cuidado.</h1>
+<p>Advocacia e conteúdo jurídico por Denise Maia, ${SITE.oab}.</p>
 <p><a class="botao" href="/como-funciona/">Como funciona o atendimento</a></p></div>
 <div class="art">${FOTO ? `<img src="${FOTO}" alt="Denise Maia">` : MARCA_ESCURA}</div></section>
 <div class="sec-title"><h2>Conteúdos recentes</h2>${posts.length ? '<a href="/materias/">Ver todos</a>' : ''}</div>
