@@ -123,7 +123,7 @@ ${corpo}
 `;
 }
 
-const card = p => `<a class="card" href="/materias/${p.slug}/"><span class="selo selo-${p.formato}">${FORMATOS[p.formato]}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p><span class="date">${TEMAS[p.tema].nome} · ${dataBR(p.atualizado || p.data)}</span></a>`;
+const card = p => `<a class="card" href="/materias/${p.slug}/"><span class="selo selo-${p.formato}">${FORMATOS[p.formato]}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p><span class="date"><span>${TEMAS[p.tema].nome}</span> · <span>${dataBR(p.atualizado || p.data)}</span></span></a>`;
 const lista = ps => ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : '<div class="empty">Os primeiros conteúdos estão a caminho. Volte em breve.</div>';
 const temaCards = () => `<div class="temas">${Object.entries(TEMAS).map(([k, v]) => `<a class="tema" href="/temas/${k}/"><span class="tag">${AREAS[v.area]}</span><strong>${v.nome}</strong><span>${v.desc}</span></a>`).join('')}</div>`;
 const chips = atual => `<nav class="chips" aria-label="Filtrar por tema"><a href="/materias/"${!atual ? ' aria-current="page"' : ''}>Todos</a>${Object.entries(TEMAS).map(([k, v]) => `<a href="/temas/${k}/"${atual === k ? ' aria-current="page"' : ''}>${v.nome}</a>`).join('')}</nav>`;
@@ -159,7 +159,7 @@ function build() {
 <p><a class="botao" href="/como-funciona/">Como funciona o atendimento</a></p></div>
 <div class="art">${FOTO ? `<img src="${FOTO}" alt="Denise Maia">` : MARCA_ESCURA}</div></section>
 <div class="sec-title"><h2>Conteúdos recentes</h2>${posts.length ? '<a href="/materias/">Ver todos</a>' : ''}</div>
-${destaque ? `<div class="recentes"><a class="card destaque" href="/materias/${destaque.slug}/"><span class="selo selo-${destaque.formato}">${FORMATOS[destaque.formato]}</span><h3>${esc(destaque.titulo)}</h3><p>${esc(destaque.descricao)}</p><span class="date">${TEMAS[destaque.tema].nome} · ${dataBR(destaque.atualizado || destaque.data)}</span></a>${recentes.length > 1 ? `<div class="lado">${recentes.slice(1).map(card).join('')}</div>` : ''}</div>` : lista([])}
+${destaque ? `<div class="recentes"><a class="card destaque" href="/materias/${destaque.slug}/"><span class="selo selo-${destaque.formato}">${FORMATOS[destaque.formato]}</span><h3>${esc(destaque.titulo)}</h3><p>${esc(destaque.descricao)}</p><span class="date"><span>${TEMAS[destaque.tema].nome}</span> · <span>${dataBR(destaque.atualizado || destaque.data)}</span></span></a>${recentes.length > 1 ? `<div class="lado">${recentes.slice(1).map(card).join('')}</div>` : ''}</div>` : lista([])}
 <div class="sec-title"><h2>Áreas de atuação</h2></div>
 <div class="areas">${areasBloco}</div>
 <section class="faixa"><div class="sec-title"><h2>Como funciona o atendimento</h2><a href="/como-funciona/">Saiba mais</a></div>
