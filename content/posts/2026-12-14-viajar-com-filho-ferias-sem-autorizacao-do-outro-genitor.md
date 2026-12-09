@@ -16,7 +16,7 @@ Quando a viagem é feita com o pai ou com a mãe, basta levar um documento origi
 
 Isso não significa que a viagem com um dos genitores possa ser feita sem considerar o outro. Ela deve respeitar o regime de convivência definido em acordo homologado ou em decisão judicial. Se o período da viagem coincide com os dias de convivência do outro genitor, o ajuste deve ser feito previamente entre os pais. Na guarda compartilhada, as decisões relevantes sobre a vida do filho são tomadas em conjunto, e mesmo na guarda unilateral o outro genitor tem o direito de acompanhar a vida da criança. Por isso, informar o destino, o período da viagem e a forma de contato com o filho é o caminho que preserva a convivência e evita conflitos.
 
-O Estatuto da Criança e do Adolescente, no entanto, exige autorização quando a criança ou o adolescente menor de 16 anos viaja para fora da comarca onde mora desacompanhado dos genitores. A autorização é dispensada se o acompanhante for parente maior de idade até o terceiro grau, como avós, tios ou irmãos, com o parentesco comprovado por documento. Nos demais casos, como a viagem com primos, amigos da família ou outros adultos, é necessária autorização escrita do pai ou da mãe, com firma reconhecida em cartório.
+Se a criança ou o adolescente menor de 16 anos viajar para fora da comarca onde mora acompanhado de parente maior de idade até o terceiro grau, como avós, tios ou irmãos, a autorização é dispensada, desde que o parentesco seja comprovado por documento. Nos demais casos, como a viagem com primos, amigos da família ou outros adultos, é necessária autorização escrita do pai ou da mãe, com firma reconhecida em cartório. A mesma autorização é exigida quando a criança ou o adolescente menor de 16 anos viaja desacompanhado.
 
 ## Viagens internacionais
 
@@ -32,4 +32,6 @@ A autorização de viagem, porém, não permite fixar residência no exterior. A
 
 Em caso de ausência de autorização ou de recusa do outro genitor quanto à realização da viagem internacional, é possível pedir ao juiz o suprimento da autorização. O suprimento é a permissão concedida pelo próprio juiz no lugar do genitor que não a deu. O pedido é feito na Vara de Família, que analisa a situação e, se entender que a viagem atende ao interesse da criança, profere decisão que supre o consentimento do outro genitor para a viagem. Essa decisão vale como documento para o embarque, com o mesmo efeito do documento assinado pelo genitor.
 
-Esse pedido deve ser feito com antecedência, de forma que haja tempo hábil para a análise da situação e a emissão dos documentos da viagem. Para entender melhor a diferença entre guarda e convivência, veja também o texto sobre [guarda compartilhada e pensão](/materias/2026-12-08-guarda-compartilhada-paga-pensao/).
+Esse pedido deve ser feito com antecedência, de forma que haja tempo hábil para a análise da situação e a emissão dos documentos da viagem.
+
+Para entender melhor a diferença entre guarda e convivência, veja também o texto sobre [guarda compartilhada e pensão](/materias/2026-12-08-guarda-compartilhada-paga-pensao/).
