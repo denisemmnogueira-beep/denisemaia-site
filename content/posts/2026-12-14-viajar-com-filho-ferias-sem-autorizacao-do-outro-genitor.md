@@ -3,7 +3,7 @@ titulo: Posso viajar com meu filho nas férias sem autorização do outro genito
 tema: guarda-e-convivencia
 formato: pergunta
 data: 2026-12-14
-descricao: Dentro do Brasil, a viagem com o pai ou a mãe não exige autorização do outro genitor, mas deve respeitar a convivência. Para o exterior, a autorização é obrigatória.
+descricao: Nas viagens nacionais, a viagem com o pai ou a mãe não exige autorização do outro genitor, mas deve respeitar a convivência. Nas viagens internacionais, a autorização é obrigatória.
 fonteNome: Tribunal de Justiça de São Paulo (Coordenadoria da Infância e da Juventude)
 fonteUrl: https://www.tjsp.jus.br/Download/CoordenadoriaInfanciaJuventude/pdf/AutorizacaoViagemMenor/AutorizacaoViagemMenorEsclarecimentos.pdf
 ---
