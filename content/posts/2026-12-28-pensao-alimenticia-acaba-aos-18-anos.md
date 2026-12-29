@@ -8,7 +8,7 @@ fonteNome: Superior Tribunal de Justiça (Súmula 358)
 fonteUrl: https://scon.stj.jus.br/SCON/sumstj/doc.jsp?b=SUMU&sumula=358
 ---
 
-Não. Quando o filho completa 18 anos, a pensão alimentícia não acaba sozinha. O genitor que paga continua obrigado a pagá-la até que exista uma decisão judicial autorizando o fim da obrigação, e essa decisão só pode ser dada depois que o filho tiver a oportunidade de se manifestar no processo. Esse é o entendimento consolidado do Superior Tribunal de Justiça na Súmula 358.
+Quando o filho completa 18 anos, a pensão alimentícia não acaba sozinha. O genitor que paga continua obrigado a pagá-la até que exista uma decisão judicial autorizando o fim da obrigação, conforme o entendimento consolidado do Superior Tribunal de Justiça na Súmula 358. Geralmente, a extinção da obrigação só é concedida após a oitiva do alimentando, que é o filho que recebe a pensão.
 
 ## O que muda com a maioridade
 
@@ -20,11 +20,11 @@ Quando o filho maior tem deficiência ou doença que o impeça de trabalhar, a p
 
 ## Como encerrar a pensão
 
-O caminho é a ação de exoneração de alimentos, proposta pelo genitor que paga. O pedido também pode ser feito nos próprios autos em que a pensão foi fixada. Em qualquer caso, o filho é intimado para apresentar sua versão e comprovar, se for o caso, que ainda precisa da pensão. Só depois disso o juiz decide se a obrigação termina, se continua ou se deve ser reduzida.
+O caminho é a ação de exoneração de alimentos, proposta pelo genitor que paga. No processo, o filho é chamado para apresentar sua versão e comprovar, se for o caso, que ainda precisa da pensão. Depois disso, o juiz decide se a obrigação termina, se continua ou se deve ser reduzida.
 
 Parar de pagar por conta própria, apenas porque o filho fez 18 anos, não encerra a obrigação. As parcelas que deixarem de ser pagas continuam sendo devidas e podem ser cobradas judicialmente, inclusive com pedido de prisão civil em relação às três últimas prestações vencidas antes da cobrança.
 
-Quando pai e mãe e o filho maior estão de acordo sobre o fim da pensão, esse acordo pode ser levado ao juiz para homologação, o que dá segurança jurídica às partes.
+Quando as partes estão de acordo sobre o fim da pensão, é possível formalizar um acordo e submetê-lo à homologação judicial, o que dá segurança jurídica a ambas.
 
 ## E se o filho maior não estuda nem trabalha?
 
