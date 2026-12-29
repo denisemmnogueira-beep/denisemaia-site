@@ -3,7 +3,7 @@ titulo: Pensão alimentícia acaba aos 18 anos?
 tema: pensao
 formato: pergunta
 data: 2026-12-28
-descricao: Não. A maioridade não encerra a pensão de forma automática. O fim da obrigação depende de decisão judicial, depois de ouvido o filho, e a pensão pode continuar enquanto ele estuda.
+descricao: A maioridade não encerra a pensão de forma automática. O fim da obrigação depende de decisão judicial, e ela pode continuar enquanto o filho estuda.
 fonteNome: Superior Tribunal de Justiça (Súmula 358)
 fonteUrl: https://scon.stj.jus.br/SCON/sumstj/doc.jsp?b=SUMU&sumula=358
 ---
